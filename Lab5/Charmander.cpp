@@ -1,7 +1,7 @@
 #include <iostream>
 #include <stdio.h>
 #include "Charmander.h"
-
+using namespace std;
 /**
  * @brief Construct a new Charmander:: Charmander object
  * 
