@@ -1,24 +1,49 @@
-#ifndef POKEMON_H
-#define POKEMON_H
+#include <iostream>
+#include "Pokemon.h"
 
-#include <string>
-#include <vector>
-using namespace std;
+/**
+ * @brief pokemon constructor
+ * 
+ */
+Pokemon::Pokemon(){
+    name = "unidentified";
+    hp = 0;
+    attack = 0;
+    defense = 0;
+    cout << "Default Constructor (Pokemon)\n";
+}
 
-class Pokemon{
-    public:
-        // constructors
-        Pokemon();
-        Pokemon(string name, int hp, int att, int def, vector<string> type);
-        // mutators
-        virtual void speak();
-        virtual void printStats();
-        // accessors
-    protected:
-        string name;
-        int hp;
-        int attack;
-        int defense;
-        vector<string> type;
-};
-#endif
+/**
+ * @brief pokemon object construction
+ * 
+ * @param name 
+ * @param hp 
+ * @param att 
+ * @param def 
+ * @param type 
+ */
+Pokemon::Pokemon(string name, int hp, int att, int def, vector<string> type){
+    this->name = name;
+    this->hp = hp;
+    attack = att;
+    defense = def;
+    this->type = type;
+    cout << "Overloaded Constructor (Pokemon)\n";
+}
+
+/**
+ * @brief says whatever this pokemon normally says
+ * 
+ */
+void Pokemon::speak(){
+    cout << "...\n";
+}
+
+void Pokemon::printStats(){
+    printf("Name:%s\t HP: %i\t DEF: %i\t ATT: %i\n", name.c_str(), hp, defense, attack);
+    cout << "Type: ";
+    for(int i = 0; i < type.size(); i++){
+        cout << type[i] << "\t";
+    }
+    cout << endl;
+}
