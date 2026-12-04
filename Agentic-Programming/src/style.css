@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #edf2f7;
+  color: #1a202c;
+}
+
+body { margin: 0; }
+.game { width: min(94vw, 900px); margin: 2rem auto; text-align: center; }
+.controls, .hud { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+button, select { font: inherit; }
+.controls button { padding: .45rem .8rem; cursor: pointer; }
+.hud { background: #fff; border-radius: .5rem; padding: .75rem; }
+.board { display: grid; grid-template-columns: repeat(var(--columns), minmax(1.5rem, 2.5rem)); justify-content: center; gap: 2px; margin: 1rem auto; }
+.cell { aspect-ratio: 1; border: 1px solid #a0aec0; background: #718096; color: #fff; font-weight: 700; cursor: pointer; padding: 0; }
+.cell:hover { background: #4a5568; }
+.cell.revealed { background: #e2e8f0; color: #1a202c; cursor: default; }
+.cell.flagged { background: #d69e2e; }
+.cell.mine { background: #e53e3e; }
+.number-1 { color: #2b6cb0 !important; }
+.number-2 { color: #2f855a !important; }
+.number-3 { color: #c53030 !important; }
+.number-4 { color: #553c9a !important; }
+.number-5 { color: #9c4221 !important; }
+.number-6 { color: #0987a0 !important; }
+.number-7 { color: #1a202c !important; }
+.number-8 { color: #4a5568 !important; }
+.help { color: #4a5568; }

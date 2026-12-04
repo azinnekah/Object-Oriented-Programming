@@ -39,3 +39,53 @@ Agent Pipline:
 -**Developer Agent:** Implements one milestone at a time strictly following this document.
 - **Evaluator Agent:** Reviews code against this document for SRP, ISP, and failure thresholds. Does not write feature code.
 - **Tester Agent:** Writes and executes automated tests for game logic and edge cases.
+
+
+//DevDoc Additions - V2 
+
+## 5. Design Refinements (v2 — From Evaluator Review)
+- **Information Hiding (ISP):** `getCellState(r, c)` must mask `hasMine` (return `false` or `null`) for unrevealed cells while the game is `READY` or `PLAYING`. Mine locations are only exposed once the game ends (`WON` or `LOST`).
+- **Loss Reveal Rule:** When a mine is triggered (`LOST`), all mines on the board—including flagged mines—must be revealed so the player can see the full board.
+
+## 6. UI & Renderer Specifications (Milestone 2)
+- `index.html`: Contains difficulty selector (`easy`, `medium`, `hard`), HUD (remaining mines, timer, status), restart button, and board container.
+- `style.css`: Clean responsive grid layout with distinct colors for numbers 1–8, hidden tiles, revealed tiles, flags, and mines.
+- `Renderer.js`: Reads board state strictly through read-only methods (`getDimensions()`, `getCellState(r, c)`). Binds left-click (`reveal`) and right-click (`toggleFlag`, preventing default context menu) to callbacks provided by `main.js`.
+- `main.js`: Wires `GameEngine`, `Renderer`, and the elapsed timer together.
+
+## 7. UML Class Diagram
+```mermaid
+classDiagram
+    class GameEngine {
+        +reveal(r, c)
+        +toggleFlag(r, c)
+        +restart(difficulty)
+        +getStatus()
+        +getRemainingMines()
+        +getDimensions()
+        +getCellState(r, c)
+    }
+    class Board {
+        -grid: Cell[][]
+        +reveal(r, c)
+        +toggleFlag(r, c)
+        +revealAllMines()
+        +getCellState(r, c)
+        +getDimensions()
+    }
+    class MineGenerator {
+        +placeMines(rows, cols, mineCount, safeR, safeC)
+    }
+    class Cell {
+        +hasMine: boolean
+        +isRevealed: boolean
+        +isFlagged: boolean
+        +adjacentMines: number
+    }
+    class Renderer {
+        +render(readOnlyEngine)
+    }
+    GameEngine --> Board
+    Board --> MineGenerator
+    Board *-- Cell
+    Renderer ..> GameEngine : reads via read-only methods

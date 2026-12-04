@@ -1,3 +1,11 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+    module.exports.MineGenerator = module.exports;
+  } else {
+    root.MineGenerator = factory();
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
 class MineGenerator {
   constructor(random = Math.random) {
     if (typeof random !== 'function') {
@@ -25,5 +33,5 @@ class MineGenerator {
   }
 }
 
-module.exports = MineGenerator;
-module.exports.MineGenerator = MineGenerator;
+return MineGenerator;
+}));

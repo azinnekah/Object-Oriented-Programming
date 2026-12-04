@@ -1,4 +1,11 @@
-const Board = require('./Board');
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./Board'));
+    module.exports.GameEngine = module.exports;
+  } else {
+    root.GameEngine = factory(root.Board);
+  }
+}(typeof self !== 'undefined' ? self : this, function (Board) {
 
 class GameEngine {
   constructor(rows, columns, mineCount, mineGenerator) {
@@ -19,6 +26,10 @@ class GameEngine {
 
   toggleFlag(row, column) {
     return this._board.toggleFlag(row, column);
+  }
+
+  restart() {
+    this.reset();
   }
 
   reset() {
@@ -44,5 +55,5 @@ class GameEngine {
 }
 
 GameEngine.STATUS = Board.STATUS;
-module.exports = GameEngine;
-module.exports.GameEngine = GameEngine;
+return GameEngine;
+}));

@@ -1,3 +1,11 @@
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+    module.exports.Cell = module.exports;
+  } else {
+    root.Cell = factory();
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
 class Cell {
   constructor(row, column) {
     this.row = row;
@@ -20,6 +28,10 @@ class Cell {
     if (!this._isFlagged) {
       this._isRevealed = true;
     }
+  }
+
+  revealMine() {
+    this._isRevealed = true;
   }
 
   toggleFlag() {
@@ -56,5 +68,5 @@ class Cell {
   }
 }
 
-module.exports = Cell;
-module.exports.Cell = Cell;
+return Cell;
+}));

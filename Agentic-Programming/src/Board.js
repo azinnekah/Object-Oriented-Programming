@@ -1,5 +1,12 @@
-const Cell = require('./Cell');
-const MineGenerator = require('./MineGenerator');
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./Cell'), require('./MineGenerator'));
+    module.exports.Board = module.exports;
+    module.exports.STATUS = module.exports.STATUS;
+  } else {
+    root.Board = factory(root.Cell, root.MineGenerator);
+  }
+}(typeof self !== 'undefined' ? self : this, function (Cell, MineGenerator) {
 
 const STATUS = Object.freeze({
   READY: 'READY',
@@ -42,9 +49,8 @@ class Board {
     }
 
     if (cell.hasMine()) {
-      cell.reveal();
       this._status = STATUS.LOST;
-      this._revealMines();
+      this.revealAllMines();
       return this.getStatus();
     }
 
@@ -66,7 +72,16 @@ class Board {
 
   getCellState(row, column) {
     const cell = this._cellAt(row, column);
-    return cell ? cell.getState() : null;
+    if (!cell) return null;
+    const state = { ...cell.getState() };
+    if (this._status === STATUS.READY || this._status === STATUS.PLAYING) {
+      state.hasMine = false;
+    }
+    return Object.freeze(state);
+  }
+
+  revealAllMines() {
+    if (this._status === STATUS.LOST) this._revealMines();
   }
 
   getDimensions() {
@@ -139,12 +154,11 @@ class Board {
 
   _revealMines() {
     for (const row of this._cells) {
-      for (const cell of row) if (cell.hasMine()) cell.reveal();
+      for (const cell of row) if (cell.hasMine()) cell.revealMine();
     }
   }
 }
 
 Board.STATUS = STATUS;
-module.exports = Board;
-module.exports.Board = Board;
-module.exports.STATUS = STATUS;
+return Board;
+}));
